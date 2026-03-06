@@ -1,0 +1,303 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#ffffff;
+color:#111;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+width:250px;
+height:100vh;
+background:#111;
+color:white;
+padding:20px;
+overflow-y:auto;   /* THIS FIXES THE PROBLEM */
+}
+
+.profile{
+text-align:center;
+margin-bottom:30px;
+}
+
+.profile img{
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid #fff;
+margin-bottom:15px;
+}
+
+.profile h2{
+color:#fff;
+}
+
+.role{
+font-size:14px;
+color:#bbb;
+}
+
+/* NAVIGATION */
+nav{
+display:flex;
+flex-direction:column;
+margin-bottom:30px;
+}
+
+nav a{
+color:#ccc;
+text-decoration:none;
+margin:8px 0;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#fff;
+padding-left:6px;
+}
+
+/* SOCIAL */
+.social-links{
+margin-top:20px;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.social-links a{
+color:white;
+text-decoration:none;
+font-size:14px;
+padding:6px;
+border-bottom:1px solid #444;
+}
+
+.social-links a:hover{
+color:#ff7a18;
+}
+
+
+/* ===== RIGHT SIDE CONTENT ===== */
+.content{
+margin-left:270px;
+padding:50px;
+background:#ffffff;
+}
+
+/* CARD */
+.card{
+background:#f9f9f9;
+padding:30px;
+margin-bottom:30px;
+border-radius:8px;
+border:1px solid #e5e5e5;
+transition:0.3s;
+}
+
+.card:hover{
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.card h2{
+color:#111;
+margin-bottom:20px;
+border-bottom:2px solid #111;
+display:inline-block;
+padding-bottom:5px;
+}
+
+/* SKILLS */
+.skill{
+margin-bottom:18px;
+}
+
+.bar{
+height:8px;
+background:#ddd;
+border-radius:10px;
+margin-top:5px;
+overflow:hidden;
+}
+
+.fill{
+height:100%;
+border-radius:10px;
+animation:grow 2s ease;
+}
+
+.python{width:85%;background:#111;}
+.java{width:75%;background:#333;}
+.dsa{width:70%;background:#555;}
+.web{width:65%;background:#777;}
+
+@keyframes grow{
+from{width:0;}
+}
+
+/* CHIPS */
+.chips{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.chips span{
+padding:8px 14px;
+border-radius:20px;
+background:#111;
+color:#fff;
+font-size:13px;
+}
+
+/* CERTIFICATE */
+.certificate-wrapper{
+position:relative;
+display:inline-block;
+}
+
+.certificate-img{
+position:absolute;
+left:300px;
+top:-100px;
+width:420px;
+display:none;
+border-radius:8px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.certificate-wrapper:hover .certificate-img{
+display:block;
+}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+.sidebar{
+position:relative;
+width:100%;
+height:auto;
+}
+
+.content{
+margin-left:0;
+padding:20px;
+}
+
+.certificate-img{
+position:static;
+display:block;
+margin-top:15px;
+width:100%;
+}
+}
+.card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+
+@keyframes fade{
+from{opacity:0; transform:translateY(10px);}
+to{opacity:1; transform:translateY(0);}
+}
+.social-links{
+margin-top:20px;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+/* Hide all sections */
+.content section{
+display:none;
+}
+
+/* Show section when clicked */
+.content section:target{
+display:block;
+}
+
+/* Default section when page loads */
+#objective{
+display:block;
+}
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+width:260px;
+height:100vh;
+background:#0a0a0a;
+color:white;
+display:flex;
+flex-direction:column;
+}
+
+/* PROFILE (fixed) */
+.profile{
+text-align:center;
+padding:25px 15px;
+border-bottom:1px solid #333;
+}
+
+.profile img{
+width:120px;
+height:120px;
+border-radius:50%;
+border:4px solid white;
+}
+
+.role{
+color:#ccc;
+font-size:14px;
+}
+
+/* SCROLLABLE MENU */
+.sidebar-menu{
+flex:1;
+overflow-y:auto;
+padding:20px;
+}
+
+/* NAV LINKS */
+nav a{
+display:block;
+padding:8px 0;
+color:white;
+text-decoration:none;
+font-size:15px;
+}
+
+nav a:hover{
+color:#ff7a18;
+}
+
+/* SOCIAL LINKS */
+.social-links{
+margin-top:20px;
+display:flex;
+flex-direction:column;
+gap:8px;
+}
+
+.social-links a{
+color:#bbb;
+text-decoration:none;
+font-size:14px;
+}
+
+.social-links a:hover{
+color:#ff7a18;
+}

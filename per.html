@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charan R | AI Portfolio</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 320px;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 4px 0 30px rgba(0,0,0,0.15);
+  padding: 40px 25px;
+  overflow-y: auto;
+}
+
+.profile {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.profile img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 5px solid #007bff;
+  margin-bottom: 20px;
+  object-fit: cover;
+  box-shadow: 0 8px 25px rgba(0,123,255,0.3);
+}
+
+.profile h2 {
+  color: #2c3e50;
+  font-size: 28px;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.role {
+  color: #7f8c8d;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+nav {
+  margin-bottom: 50px;
+}
+
+nav label {
+  display: block;
+  padding: 20px 25px;
+  color: #34495e;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  border-radius: 15px;
+  margin-bottom: 12px;
+  transition: all 0.4s ease;
+  position: relative;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+}
+
+nav label:hover {
+  background: rgba(0,123,255,0.15);
+  transform: translateX(8px);
+  box-shadow: 0 5px 20px rgba(0,123,255,0.2);
+}
+
+nav label.active {
+  background: linear-gradient(45deg, #007bff, #0056b3);
+  color: white !important;
+  box-shadow: 0 8px 30px rgba(0,123,255,0.4);
+  transform: translateX(5px);
+}
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.social-links a {
+  padding: 15px 25px;
+  background: linear-gradient(45deg, #007bff, #0056b3);
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.4s ease;
+  letter-spacing: 0.5px;
+}
+
+.social-links a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(0,123,255,0.5);
+}
+
+.content {
+  margin-left: 340px;
+  padding: 60px;
+  height: 100vh;
+  overflow-y: auto;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(15px);
+}
+
+.card {
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(25px);
+  border-radius: 30px;
+  padding: 50px;
+  margin-bottom: 30px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  display: none;
+  animation: slideIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  max-width: 900px;
+}
+
+.card.active {
+  display: block;
+}
+
+@keyframes slideIn {
+  from { 
+    opacity: 0; 
+    transform: translateX(50px) scale(0.95); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateX(0) scale(1); 
+  }
+}
+
+.card h2 {
+  color: #2c3e50;
+  margin-bottom: 30px;
+  font-size: 36px;
+  position: relative;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.card h2::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 0;
+  width: 70px;
+  height: 4px;
+  background: linear-gradient(45deg, #007bff, #0056b3);
+  border-radius: 3px;
+  box-shadow: 0 2px 10px rgba(0,123,255,0.4);
+}
+
+.card p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #34495e;
+  margin-bottom: 25px;
+}
+
+.skill {
+  margin-bottom: 35px;
+}
+
+.skill span {
+  display: block;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 12px;
+  font-size: 17px;
+}
+
+.bar {
+  height: 14px;
+  background: #ecf0f1;
+  border-radius: 7px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.fill {
+  height: 100%;
+  border-radius: 7px;
+  transition: width 2.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 0 20px rgba(0,123,255,0.4);
+}
+
+.fill.python { background: linear-gradient(45deg, #ff6b6b, #feca57); width: 85%; }
+.fill.java { background: linear-gradient(45deg, #48dbfb, #0abde3); width: 70%; }
+.fill.dsa { background: linear-gradient(45deg, #ff9ff3, #f368e0); width: 75%; }
+.fill.web { background: linear-gradient(45deg, #54a0ff, #2e86de); width: 65%; }
+
+ul {
+  list-style: none;
+}
+
+ul li {
+  padding: 18px 0;
+  padding-left: 35px;
+  position: relative;
+  color: #34495e;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+ul li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: #007bff;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+ul li.with-certificate {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-left: 0;
+  padding: 20px 0;
+}
+
+.certificate-preview {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  cursor: pointer;
+  transition: all 0.4s ease;
+  border: 3px solid rgba(255,255,255,0.8);
+}
+
+.certificate-preview:hover {
+  transform: scale(1.08) rotate(2deg);
+  box-shadow: 0 12px 40px rgba(0,123,255,0.4);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.chips span {
+  background: linear-gradient(45deg, #007bff, #0056b3);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+  transition: all 0.3s ease;
+}
+
+.chips span:hover {
+  transform: translateY(-2px);
+}
+
+.certificate-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  align-items: center;
+  padding: 30px;
+}
+
+.certificate-wrapper a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 20px;
+  background: linear-gradient(45deg, #007bff, #0056b3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.certificate-img {
+  max-width: 300px;
+  border-radius: 15px;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+  border: 4px solid rgba(255,255,255,0.8);
+}
+
+.contact-profile {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 20px 0;
+}
+
+.contact-profile img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 5px solid #007bff;
+  object-fit: cover;
+  box-shadow: 0 10px 35px rgba(0,123,255,0.4);
+}
+
+.contact-profile div p {
+  margin: 15px 0;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.contact-profile div p strong {
+  color: #2c3e50;
+  font-size: 20px;
+}
+
+/* Navigation CSS */
+.section-toggle {
+  display: none;
+}
+
+#objective:checked ~ .content #objective,
+#skills:checked ~ .content #skills,
+#projects:checked ~ .content #projects,
+#education:checked ~ .content #education,
+#training:checked ~ .content #training,
+#competencies:checked ~ .content #competencies,
+#activities:checked ~ .content #activities,
+#certificates:checked ~ .content #certificates,
+#contact:checked ~ .content #contact {
+  display: block;
+}
+
+@media (max-width: 1024px) {
+  .content { margin-left: 340px; padding: 40px; }
+  .card { padding: 40px; }
+}
+
+@media (max-width: 768px) {
+  .sidebar { width: 100%; height: auto; position: relative; padding: 25px; }
+  .content { margin-left: 0; padding: 30px 20px; }
+  .card { padding: 30px 25px; margin: 0; }
+  .contact-profile { flex-direction: column; text-align: center; gap: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Hidden radio buttons for navigation -->
+<input type="radio" name="section" id="objective" class="section-toggle" checked>
+<input type="radio" name="section" id="skills" class="section-toggle">
+<input type="radio" name="section" id="projects" class="section-toggle">
+<input type="radio" name="section" id="education" class="section-toggle">
+<input type="radio" name="section" id="training" class="section-toggle">
+<input type="radio" name="section" id="competencies" class="section-toggle">
+<input type="radio" name="section" id="activities" class="section-toggle">
+<input type="radio" name="section" id="certificates" class="section-toggle">
+<input type="radio" name="section" id="contact" class="section-toggle">
+
+<!-- ===== FIXED SIDEBAR ===== -->
+<div class="sidebar">
+<div class="profile">
+<img src="rc1.jpeg" alt="Charan Profile">
+<h2>Charan R</h2>
+<p class="role">AI & Data Enthusiast</p>
+</div>
+
+<nav>
+<label for="objective" class="nav-link active">Objective</label>
+<label for="skills" class="nav-link">Skills</label>
+<label for="projects" class="nav-link">Projects</label>
+<label for="education" class="nav-link">Education</label>
+<label for="training" class="nav-link">Training</label>
+<label for="competencies" class="nav-link">Competencies</label>
+<label for="activities" class="nav-link">Activities</label>
+<label for="certificates" class="nav-link">Certificates</label>
+<label for="contact" class="nav-link">Contact</label>
+</nav>
+
+<div class="social-links">
+<a href="https://github.com/" target="_blank">GitHub</a>
+<a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
+<a href="https://leetcode.com/u/Charanr029/" target="_blank">LeetCode</a>
+<a href="https://www.hackerrank.com/profile/charangixi" target="_blank">HackerRank</a>
+</div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="content">
+
+<section id="objective" class="card active">
+<h2>Professional Summary</h2>
+<p>
+Motivated Bachelor of Computer Applications (BCA) student with strong foundation in 
+Python, Data Structures and Web Development. Passionate about Artificial Intelligence, 
+Machine Learning and Data Analysis. Seeking entry-level opportunities to contribute 
+to AI-driven systems, data quality enhancement and intelligent automation solutions.
+</p>
+</section>
+
+<section id="skills" class="card">
+<h2>Technical Skills</h2>
+<div class="skill">
+<span>Python Programming (OOP, Basics of ML)</span>
+<div class="bar"><div class="fill python"></div></div>
+</div>
+<div class="skill">
+<span>Java & C Fundamentals</span>
+<div class="bar"><div class="fill java"></div></div>
+</div>
+<div class="skill">
+<span>Data Structures & Algorithms</span>
+<div class="bar"><div class="fill dsa"></div></div>
+</div>
+<div class="skill">
+<span>Django, Flask & Web Integration</span>
+<div class="bar"><div class="fill web"></div></div>
+</div>
+</section>
+
+<section id="projects" class="card">
+<h2>Academic Projects</h2>
+<ul>
+<li><strong>Student Management System</strong> – Built using Python for managing student records.</li>
+<li><strong>Basic Web Application</strong> – Developed simple web app using Flask framework.</li>
+<li><strong>Mini Data Analysis Project</strong> – Performed data cleaning and visualization.</li>
+</ul>
+</section>
+
+<section id="education" class="card">
+<h2>Education</h2>
+<ul>
+<li><strong>BCA</strong> – Cambridge College (2023–2026)</li>
+<li><strong>PUC</strong> – 75% (Commerce Stream)</li>
+<li><strong>SSLC</strong> – 84.9%</li>
+</ul>
+</section>
+
+<section id="training" class="card">
+<h2>Training & Certification</h2>
+<ul>
+<li class="with-certificate">
+<img src="intern.png" alt="IMTDA Certificate" class="certificate-preview" title="IMTDA AI & Data Science Internship Certificate">
+<strong>AI & Data Science Internship</strong> – IMTDA
+</li>
+<li>Full Stack Development Workshop</li>
+<li>AI & Machine Learning Seminar</li>
+</ul>
+</section>
+
+<section id="competencies" class="card">
+<h2>Core Competencies</h2>
+<div class="chips">
+<span>Strong Communication</span>
+<span>Analytical Thinking</span>
+<span>Problem Solving</span>
+<span>Attention to Detail</span>
+<span>Quick Learner</span>
+<span>Disciplined & Organized</span>
+</div>
+</section>
+
+<section id="activities" class="card">
+<h2>Extra-Curricular Activities</h2>
+<ul>
+<li>Active participation in NSS</li>
+<li>College technical club member</li>
+<li>Workshop & seminar attendee</li>
+</ul>
+</section>
+
+<section id="certificates" class="card">
+<h2>Certificates</h2>
+<div class="certificate-wrapper">
+<a href="#">IMTDA AI & Data Science Internship Certificate</a>
+<img src="intern.png" alt="Certificate" class="certificate-img">
+</div>
+</section>
+
+<section id="contact" class="card">
+<h2>Contact Information</h2>
+<div class="contact-profile">
+<img src="rc1.jpeg" alt="Profile Photo">
+<div>
+<p><strong>Email:</strong> charangixi@gmail.com</p>
+<p><strong>Phone:</strong> +91 7204974468</p>
+<p><strong>Location:</strong> Bengaluru, Karnataka</p>
+</div>
+</div>
+</section>
+
+</div>
+
+</body>
+</html>
